@@ -1,0 +1,19 @@
+FoamFile
+{
+    format      ascii;
+    class       volSymmTensorField;
+    location    "0";
+    object      R;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform (3.75e-04 0 0 3.75e-04 0 3.75e-04);
+
+boundaryField
+{
+    frontAndBack  { type kqRWallFunction; value $internalField; }
+    topAndBottom  { type kqRWallFunction; value $internalField; }
+    hot           { type kqRWallFunction; value $internalField; }
+    cold          { type kqRWallFunction; value $internalField; }
+}
