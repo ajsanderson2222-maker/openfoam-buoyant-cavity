@@ -110,8 +110,38 @@ experimental data.
 
 **Temperature profiles**: CFD matches the measured boundary-layer shape well at
 all heights. The S-shaped stratification profile across the core is correctly
-reproduced. Small over-prediction of peak temperature near the hot wall is typical
-of k-ω SST in strong buoyancy-affected flows.
+reproduced. A small but consistent offset remains: CFD slightly over-predicts
+temperature near the hot wall and under-predicts it near the cold wall, shifting
+the profile horizontally relative to the data. Three modelling assumptions drive
+this delta:
+
+- **Constant air properties.** The case uses `hConst` thermodynamics with fixed
+  dynamic viscosity μ and thermal conductivity k. In reality both increase with
+  temperature — across a 19.6 K difference μ rises ~3% and k rises ~3%. Near the
+  hot wall the real fluid is slightly less viscous and more conductive than the CFD
+  assumes, which thins the thermal boundary layer and steepens the wall-adjacent
+  temperature gradient. This is the dominant source of the profile offset.
+
+- **Uniform mesh with no wall-normal grading.** The 35 cells across the 76 mm
+  width give ~2.2 mm cell spacing at the wall. The thermal boundary layer is only
+  a few mm thick, so it is resolved by 1–2 cells and the steep near-wall temperature
+  gradient is effectively smeared. Wall functions compensate but cannot fully
+  substitute for spatial resolution.
+
+- **Adiabatic top and bottom walls.** The CFD applies zero-gradient temperature at
+  the top and bottom boundaries. In the physical experiment some heat exchanges
+  through those surfaces, shifting the bulk temperature and the degree of vertical
+  stratification. The effect is most visible at y/H = 0.1 and 0.9, closest to
+  those boundaries.
+
+**Future work — temperature profile accuracy:**
+
+1. Switch to Sutherland's law for μ(T) and a polynomial k(T) to capture
+   temperature-dependent property variation across the cavity.
+2. Add wall-normal mesh grading (e.g. expansion ratio ~5 toward the hot and cold
+   walls) to resolve the thermal boundary layer with O(10) cells rather than 1–2.
+3. Apply a measured or estimated heat flux to the top and bottom walls rather than
+   the adiabatic assumption, to better represent the experimental enclosure.
 
 **Velocity profiles**: The upward jet on the hot wall and downward jet on the cold
 wall are well captured in magnitude and position. The CFD slightly over-predicts
